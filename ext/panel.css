@@ -1,0 +1,41 @@
+/* Panel boczny wtyczki: ten sam wygląd co strona (style.css), tylko ciaśniej. Wąski układ daje style.css (do 860 px). */
+body.ext { font-size: 15px; }
+.ext .wrap { padding: 0 14px; }
+
+.ext header.top { padding: 12px 0 10px; gap: 10px; flex-wrap: nowrap; }
+.ext .mark { width: 30px; height: 30px; }
+.ext .brand h1 { font-size: 19px; }
+.ext .brand p { font-size: 12.5px; margin-top: 2px; }
+
+.howto {
+  margin: 12px 0 0; border: 1.5px dashed var(--line-2); border-radius: 3px; background: var(--sheet);
+  padding: 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2);
+}
+.howto summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 40px;
+  font-weight: 600; color: var(--ink);
+}
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary .chev { transition: transform 0.15s; flex: none; }
+.howto[open] summary .chev { transform: rotate(90deg); }
+.howto ol { margin: 0 0 8px; padding-left: 20px; }
+.howto li { margin: 0 0 6px; }
+.howto li b { color: var(--ink); font-weight: 600; }
+.howto p { margin: 0 0 12px; }
+.howto kbd { white-space: nowrap; }
+.linkish {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+  color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; font-size: inherit;
+}
+
+.ext aside.settings { padding-top: 12px; }
+.ext main.work { padding-top: 14px; }
+.ext .tab { min-height: 42px; }
+.ext .sheet { padding: 14px 12px 16px; }
+.ext .doc { min-height: 150px; max-height: 42vh; font-size: 14.5px; }
+.ext .bar { gap: 10px; }
+.ext .stamp { transform: none; }
+.ext .dict { margin-top: 20px; }
+
+.ext footer.foot { padding: 16px 0 24px; font-size: 12.5px; gap: 12px; }
+.ext footer.foot p.legal { font-size: 11.5px; }

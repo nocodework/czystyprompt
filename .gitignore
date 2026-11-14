@@ -5,3 +5,8 @@ data-raw/
 czystyprompt-sesja-*.json
 design/
 STAN.md
+dist/
+
+# plany wewnętrzne i produkcja wideo (tylko na dysku)
+PLAN-SERWER.md
+wideo/

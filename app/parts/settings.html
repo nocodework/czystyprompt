@@ -1,0 +1,38 @@
+    <aside class="settings" id="settings">
+      <button class="btn ghost small settings-toggle" id="settingsToggle" aria-expanded="false">Ustawienia ▸</button>
+
+      <section class="sec">
+        <h2>Twoi ludzie <span class="count" id="peopleCount"></span></h2>
+        <p class="hint">Wklej listę osób (imię i nazwisko w wierszu, np. z kadr). Te osoby ukryjemy zawsze, w każdej odmianie i w zdrobnieniach: Katarzyna, Kasia, Kasi, z Kasią.</p>
+        <textarea class="small" id="people" spellcheck="false" placeholder="Jan Kowalski&#10;Katarzyna Nowak-Jeziorańska&#10;Wilk Piotr"></textarea>
+      </section>
+
+      <section class="sec">
+        <h2>Słowa do ukrycia</h2>
+        <p class="hint">Firmy, klienci, projekty. Po znaku „=” możesz podać etykietę.</p>
+        <textarea class="small" id="terms" spellcheck="false" placeholder="Transbud = Firma&#10;Projekt Orzeł = Projekt"></textarea>
+      </section>
+
+      <section class="sec">
+        <h2>Nie ukrywaj</h2>
+        <p class="hint">Słowa, które wyglądają jak nazwisko, a nim nie są (dział „Wilk”, sala „Piątek”). Najszybciej: kliknij podświetlenie w podglądzie.</p>
+        <textarea class="small" id="keep" spellcheck="false" placeholder="Zespół Wilk&#10;Sala Piątek"></textarea>
+      </section>
+
+      <section class="sec">
+        <h2>Co ukrywać</h2>
+        <div class="checks" id="cats"></div>
+        <label class="check mt"><input type="checkbox" id="optDict" checked><span class="box"></span>Inne imiona i nazwiska (słownik PESEL)</label>
+      </section>
+
+      <section class="sec">
+        <h2>Jak zamieniać osoby</h2>
+        <label class="radio"><input type="radio" name="mode" value="natural" checked><span class="dot"></span><span><b>Zmyślone imiona i nazwiska</b><span class="d">AI odmienia je naturalnie, a my wstawiamy prawdziwe w tej samej odmianie.</span></span></label>
+        <label class="radio"><input type="radio" name="mode" value="tags"><span class="dot"></span><span><b>Znaczniki [OSOBA-1]</b><span class="d">Od razu widać, co ukryte. Po przywróceniu imię i nazwisko wraca w mianowniku.</span></span></label>
+      </section>
+
+      <section class="sec">
+        <label class="check"><input type="checkbox" id="remember"><span class="box"></span>Zapamiętaj listę i ustawienia na tym komputerze</label>
+        <p class="hint mt" id="rememberHint">Zapis zostaje tylko w tej przeglądarce. Nie włączaj tego na cudzym komputerze.</p>
+      </section>
+    </aside>

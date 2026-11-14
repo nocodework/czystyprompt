@@ -1,6 +1,6 @@
 {
   "name": "czystyprompt",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Pseudonimizacja polskich danych osobowych przed wysłaniem tekstu do AI. Działa lokalnie, bez sieci.",
   "type": "module",
   "license": "MIT",

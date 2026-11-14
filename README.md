@@ -4,7 +4,7 @@
 
 **Ukryj dane osobowe, zanim wkleisz tekst do AI. Potem przywróć je w odpowiedzi — w poprawnej odmianie.**
 
-Jeden plik HTML. Działa w przeglądarce, bez instalacji i bez internetu. Open source (MIT).
+Strona w jednym pliku HTML (bez instalacji) albo wtyczka do przeglądarki. Działa bez internetu. Open source (MIT).
 
 ![licencja: MIT](https://img.shields.io/badge/licencja-MIT-9E30DE.svg)
 ![zależności: 0](https://img.shields.io/badge/zależności-0-22C55E)
@@ -38,6 +38,21 @@ Czym różni się od innych anonimizatorów:
 4. Odpowiedź AI wklej w kroku 2 i skopiuj wersję z prawdziwymi danymi.
 
 Słownik podmian żyje w karcie przeglądarki. Jeśli odpowiedź z AI przyjdzie później, zapisz sesję do pliku i wczytaj ją, gdy będzie potrzebna. Ten plik zawiera prawdziwe dane, więc trzymaj go u siebie.
+
+## Wtyczka do przeglądarki
+
+Ten sam CzystyPrompt w panelu bocznym Chrome, Edge i Firefoksa — obok czatu z AI.
+
+![Wtyczka: zaznacz tekst → Ukryj dane osobowe](ext/store/zrzut-1-ukryj.png)
+
+1. Zaznacz tekst na dowolnej stronie (mail, notatka, system kadrowy).
+2. Prawy przycisk → **CzystyPrompt → Ukryj dane osobowe** albo `Alt+Shift+U`. Panel boczny pokaże tekst bez danych.
+3. Kliknij **Kopiuj do AI** i wklej do czatu.
+4. Odpowiedź AI zaznacz i wybierz **Przywróć dane** (`Alt+Shift+P`).
+
+Wtyczka nie ma stałego dostępu do stron. Zaznaczenie czyta dopiero po twoim kliknięciu w menu albo skrócie (uprawnienie `activeTab`). Panel ma zablokowane połączenia z siecią, a słownik zamian znika po zamknięciu przeglądarki. Szczegóły: [prywatność](https://czystyprompt.nocodework.io/prywatnosc.html).
+
+Sklepy z wtyczkami: w przygotowaniu. Do tego czasu możesz ją wczytać ręcznie: `npm run build`, potem w Chrome `chrome://extensions` → „Tryb dewelopera” → „Załaduj rozpakowane” → folder `dist/chrome`.
 
 ## Co rozpoznaje
 
@@ -102,15 +117,15 @@ const back = s.restore('Podziękuj Adamowi Zielińskiemu i Ewce.');
 ```bash
 npm test                     # testy (node:test)
 node scripts/bench.mjs 5000  # benchmark
-npm run build                # składa index.html z app/ i src/
+npm run build                # składa index.html i wtyczkę (dist/chrome, dist/firefox + paczki .zip)
 npm run data                 # pobiera dane PESEL z dane.gov.pl i odbudowuje słowniki
 ```
 
-Struktura: `src/declension.js` (odmiana), `src/detectors.js` (numery i wzorce), `src/people.js` (osoby), `src/pseudonyms.js`, `src/table.js` (tabele), `src/session.js` (ukryj / przywróć), `app/` (interfejs), `brand/` (znak, obrazek do social media), `scripts/` (build, dane, benchmark).
+Struktura: `src/declension.js` (odmiana), `src/detectors.js` (numery i wzorce), `src/people.js` (osoby), `src/pseudonyms.js`, `src/table.js` (tabele), `src/session.js` (ukryj / przywróć), `app/ui.js` (interfejs wspólny dla strony i wtyczki), `app/parts/` (wspólne fragmenty HTML), `app/app.js` + `app/index.html` (strona), `ext/` (wtyczka: panel, tło, ikony, materiały do sklepów), `brand/` (znak, obrazek do social media), `scripts/` (build, dane, benchmark).
 
 ## Plany
 
-- wtyczka do przeglądarki (panel boczny obok ChatGPT, skrót klawiszowy),
+- wtyczka w sklepach Chrome, Edge i Firefox,
 - integracja z Claude Code (serwer MCP + hook, żeby agent czytał pliki już po pseudonimizacji),
 - aplikacja z globalnym skrótem klawiszowym (kopiujesz tekst → skrót → w schowku jest wersja bez danych),
 - więcej zdrobnień i nazw instytucji, czytanie plików .docx i .pdf.
