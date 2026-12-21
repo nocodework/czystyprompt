@@ -382,12 +382,12 @@ export class Session {
     for (let i = 0; i < toks.length; i++) {
       const t = toks[i];
       const hits = index.get(t.low);
-      if (!hits || t.casing === 'lower') continue;
+      if (!hits) continue;
       // grupa sąsiednich słów tej samej osoby (imię + nazwisko)
       let group = [{ t, hits }];
       for (let j = i + 1; j < toks.length && group.length < 3; j++) {
         const nh = index.get(toks[j].low);
-        if (!nh || !adjacent(text, toks[j - 1], toks[j]) || toks[j].casing === 'lower') break;
+        if (!nh || !adjacent(text, toks[j - 1], toks[j])) break;
         group.push({ t: toks[j], hits: nh });
       }
       // wybierz osobę wspólną dla całej grupy
@@ -403,6 +403,9 @@ export class Session {
         }
       }
       if (!best) continue;
+      // pojedyncze słowo małą literą może być zwykłym wyrazem („lis”, „kowal”), więc tylko ostrzegamy (krok 3);
+      // imię i nazwisko tej samej osoby obok siebie przywracamy niezależnie od wielkości liter
+      if (best.sub.length < 2 && best.sub.some((g) => g.t.casing === 'lower')) continue;
       let cases = best.parts[0].cases;
       for (const p of best.parts.slice(1)) {
         const inter = cases.filter((c) => p.cases.includes(c));
@@ -443,7 +446,8 @@ export class Session {
     }
     const suspicious = new Set();
     for (const t of tokenize(text)) {
-      if (t.casing === 'lower' || restoredStarts.has(t.start)) continue;
+      if (restoredStarts.has(t.start)) continue;
+      if (t.casing === 'lower') { if (index.has(t.low)) suspicious.add(t.raw); continue; }
       if (stems.some((s) => t.low.startsWith(s)) && !index.has(t.low)) suspicious.add(t.raw);
     }
     if (suspicious.size) warnings.push(`Możliwe nieprzywrócone pseudonimy: ${[...suspicious].join(', ')}. Sprawdź je ręcznie.`);

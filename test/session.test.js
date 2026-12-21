@@ -174,3 +174,15 @@ test('„Nie ukrywaj”: słowo z listy zostaje, pełne imię i nazwisko dalej u
   const s2 = new Session({ keep: 'Piotr Wilk' });
   assert.match(s2.anonymize('Rozmawiałem z Piotrem Wilkiem.').text, /Piotrem Wilkiem/);
 });
+
+test('pseudonim małą literą: imię i nazwisko razem wracają, pojedyncze słowo daje ostrzeżenie', () => {
+  const s = new Session({ people: 'Jan Kowalski' });
+  s.anonymize('Rozmowę prowadził Jan Kowalski.');
+  const [first, last] = s.mapping()[0].replacement.split(' ');
+  const low = (x) => x.toLocaleLowerCase('pl');
+  const both = s.restore(`Podziękuj: ${low(first)} ${low(last)}.`);
+  assert.equal(both.text, 'Podziękuj: jan kowalski.');
+  const single = s.restore(`Nazwisko w tekście: ${low(last)}.`);
+  assert.equal(single.text, `Nazwisko w tekście: ${low(last)}.`);
+  assert.ok(single.warnings.some((w) => w.includes(low(last))), single.warnings.join(' | '));
+});

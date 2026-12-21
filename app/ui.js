@@ -145,7 +145,7 @@ export function startApp(env) {
       if (cat === 'osoby' || cat === 'osoba') continue;
       parts.push([h('b', {}, String(n)), ` × ${cat === 'custom' ? 'słowo z listy' : catName(cat)}`]);
     }
-    if (!parts.length) return ['Nie znaleziono danych osobowych. Przeczytaj tekst, zanim go wyślesz.'];
+    if (!parts.length) return ['Nie znaleziono nazwisk ani numerów. Opis sytuacji nadal może wskazywać osobę, więc przeczytaj tekst, zanim go wyślesz.'];
     return ['Ukryto: ', ...parts.flatMap((p, i) => (i ? [' · ', ...p] : p))];
   }
 
@@ -356,7 +356,7 @@ export function startApp(env) {
 Rozmowę z Janem Kowalskim przeprowadziła Anna Zielińska. Kasia z kadr (p. Nowak-Jeziorańska) potwierdziła, że Kowalski chce przejść na pół etatu od stycznia.
 Jan dobrze ocenia współpracę z Piotrem Wilkiem, ale ma uwagi do pana Brzęczyszczykiewicza. Wilk zgłosił się na mentora dla nowych osób.
 
-Kontakt: jan.kowalski@transbud.pl, tel. 601 234 567. PESEL 44051401359, konto PL61 1090 1014 0000 0712 1981 2874.
+Kontakt: jan.kowalski@example.com, tel. 601 234 567. PESEL 99610101230, konto PL61 1090 1014 0000 0712 1981 2874.
 Adres: ul. Długa 5/3, 00-950 Warszawa.`;
     updatePeopleCount();
     updateMasked();
@@ -409,10 +409,23 @@ Adres: ul. Długa 5/3, 00-950 Warszawa.`;
     disarm();
     committed.reset();
     tab.del(SESSION);
+    // Czyścimy wszystko, co może zawierać dane: oba teksty, tabelę, słownik i listę osób.
+    // Lista zostaje tylko wtedy, gdy użytkownik sam zaznaczył „Zapamiętaj”.
+    els.src.value = '';
+    els.ai.value = '';
+    table = null; tableSig = ''; tableHide = [];
+    const kept = els.remember.checked;
+    if (!kept) {
+      els.people.value = '';
+      els.terms.value = '';
+      els.keep.value = '';
+      persistSettings();
+    }
+    updatePeopleCount();
     renderDict();
     updateMasked();
     updateRestored();
-    toast('Sesja wyczyszczona.');
+    toast(kept ? 'Wyczyszczone: teksty i słownik. Zapamiętana lista zostaje, odznacz „Zapamiętaj”, żeby ją usunąć.' : 'Wyczyszczone: teksty, słownik i lista osób.');
   });
 
   // ---------- ręcznie: ukryj zaznaczone / nie ukrywaj ----------

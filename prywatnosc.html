@@ -41,7 +41,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line-2); padding-top: 16p
   </header>
 
   <h1>Prywatność</h1>
-  <p class="meta">Strona czystyprompt.nocodework.io i wtyczka CzystyPrompt do przeglądarek Chrome, Edge i Firefox. Obowiązuje od 26 października 2026 r.</p>
+  <p class="meta">Strona czystyprompt.nocodework.io i wtyczka CzystyPrompt do przeglądarek Chrome, Edge i Firefox. Obowiązuje od 21 grudnia 2026 r. (wersja 0.3.1). Poprzednia wersja: 26 października 2026 r.</p>
 
   <p class="short"><b>W skrócie: CzystyPrompt nie zbiera, nie wysyła i nie sprzedaje żadnych danych.</b> Tekst, który ukrywasz i przywracasz, jest przetwarzany wyłącznie w Twojej przeglądarce. Nie mamy serwera, który by go odbierał, i nie widzimy go.</p>
 
@@ -49,12 +49,15 @@ footer { margin-top: 40px; border-top: 1px solid var(--line-2); padding-top: 16p
   <p>NoCodeWork sp. z o.o., ul. Toruńska 71/66, 87-800 Włocławek, KRS 0001091368, NIP 8883166920, REGON 527971508. Kontakt w sprawie narzędzia: <a href="mailto:czystyprompt@nocodework.io">czystyprompt@nocodework.io</a>.</p>
 
   <h2>Co robi CzystyPrompt</h2>
-  <p>Zamienia dane osobowe (imiona i nazwiska, PESEL, NIP, numery kont, e-maile, telefony, adresy i inne) w tekście, który sam wklejasz albo zaznaczasz, na pseudonimy. Potem wstawia prawdziwe dane z powrotem w odpowiedzi AI. Wszystko liczy kod działający na Twoim komputerze. Strona i panel wtyczki mają zablokowane połączenia z siecią, nie zawierają analityki, reklam ani plików cookie.</p>
+  <p>Zamienia dane osobowe (imiona i nazwiska, PESEL, NIP, numery kont, e-maile, telefony, adresy i inne) w tekście, który sam wklejasz albo zaznaczasz, na pseudonimy. Potem wstawia prawdziwe dane z powrotem w odpowiedzi AI. Wszystko liczy kod działający na Twoim komputerze. Kod strony i wtyczki niczego nie wysyła, a dodatkowa blokada (Content Security Policy) nie pozwala na zapytania sieciowe, obrazy z zewnątrz ani formularze. Blokada nie obejmuje przejścia pod inny adres ani WebRTC, ale kod CzystyPrompt z nich nie korzysta. Nie ma analityki, reklam ani plików cookie.</p>
+  <p>Wynik po zamianie to pseudonimizacja, a nie anonimizacja: dla RODO tekst nadal jest daną osobową, a opis sytuacji (miejscowość, wiek, choroba, charakterystyczne zdarzenie) może wskazywać osobę. <b>W urzędzie albo w firmie najpierw zapytaj administratora danych i inspektora ochrony danych, czy możesz używać tego narzędzia.</b></p>
 
   <h2>Gdzie zostają dane</h2>
   <ul>
-    <li><b>Tekst i słownik zamian</b> (co na co zamieniliśmy): w pamięci przeglądarki. Na stronie znikają po zamknięciu karty, we wtyczce po zamknięciu przeglądarki (<code>chrome.storage.session</code>). Wcześniej usuniesz je przyciskiem „Wyczyść sesję”.</li>
-    <li><b>Lista osób, słowa do ukrycia i ustawienia</b>: we wtyczce do zamknięcia przeglądarki, na stronie nigdzie. Jeśli zaznaczysz „Zapamiętaj”, zostają w pamięci tej przeglądarki na tym komputerze (<code>localStorage</code> albo <code>chrome.storage.local</code>), dopóki tego nie odznaczysz albo nie usuniesz wtyczki.</li>
+    <li><b>Na stronie: tekst, lista osób, słowa do ukrycia i słownik zamian</b> są tylko w pamięci otwartej karty. Strona nie zapisuje ich w pamięci przeglądarki ani na dysku i znikają po zamknięciu albo odświeżeniu karty. Pola tekstowe mają wyłączone autouzupełnianie, więc przeglądarka nie przywraca ich treści.</li>
+    <li><b>We wtyczce: tekst i słownik zamian</b> są w pamięci przeglądarki (<code>chrome.storage.session</code>, przechowywana w pamięci, a nie na dysku) i znikają po zamknięciu przeglądarki. Lista osób, słowa do ukrycia i ustawienia działają tak samo, chyba że zaznaczysz „Zapamiętaj”.</li>
+    <li><b>„Zapamiętaj”</b>: lista osób, słowa do ukrycia i ustawienia zostają w pamięci tej przeglądarki na tym komputerze (<code>localStorage</code> albo <code>chrome.storage.local</code>), dopóki tego nie odznaczysz albo nie usuniesz wtyczki. Bez tej opcji zapisujemy tylko wybór jasnego albo ciemnego motywu.</li>
+    <li><b>„Wyczyść sesję”</b> usuwa oba teksty, tabelę i słownik zamian. Usuwa też listę osób i słowa do ukrycia, chyba że zaznaczono „Zapamiętaj”.</li>
     <li><b>Plik sesji</b> powstaje tylko wtedy, gdy klikniesz „Zapisz sesję do pliku”, i trafia na Twój dysk. Zawiera prawdziwe dane, więc trzymaj go u siebie.</li>
   </ul>
   <p>Nie przekazujemy żadnych danych innym firmom, nie używamy ich do reklam ani do oceny zdolności kredytowej, bo w ogóle ich nie dostajemy.</p>
@@ -64,11 +67,12 @@ footer { margin-top: 40px; border-top: 1px solid var(--line-2); padding-top: 16p
     <li><b>Panel boczny</b> (<code>sidePanel</code>, w Firefoksie pasek boczny): wyświetla CzystyPrompt obok strony.</li>
     <li><b>Menu kontekstowe</b> (<code>contextMenus</code>): po zaznaczeniu tekstu dodaje polecenia „Ukryj dane osobowe” i „Przywróć dane w odpowiedzi AI”.</li>
     <li><b>Pamięć</b> (<code>storage</code>): przechowuje słownik i ustawienia, jak opisano wyżej.</li>
+    <li>Wtyczka czeka na publikację w sklepach Chrome, Edge i Firefox.</li>
     <li><b>Aktywna karta i skrypty</b> (<code>activeTab</code>, <code>scripting</code>): dopiero po Twoim kliknięciu w menu albo skrócie klawiszowym odczytują zaznaczony tekst z bieżącej karty, żeby zachować podział na wiersze. Wtyczka nie ma stałego dostępu do żadnej strony, nie czyta stron sama z siebie i niczego na nich nie zmienia.</li>
   </ul>
 
   <h2>Strona czystyprompt.nocodework.io</h2>
-  <p>Stronę udostępnia GitHub Pages. Jak każdy serwer, GitHub widzi adres IP osoby, która pobiera stronę (zasady: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>). Tekstu, który wklejasz, ten serwer nie dostaje. Możesz też pobrać stronę na dysk i używać jej bez internetu.</p>
+  <p>Stronę udostępnia GitHub Pages przez sieć dostarczania treści Fastly, a adres domeny obsługuje Cloudflare (tylko DNS). Jak każdy serwer, GitHub widzi adres IP osoby, która pobiera stronę (zasady: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>). Tekstu, który wklejasz, ten serwer nie dostaje. Możesz też pobrać stronę na dysk i używać jej bez internetu.</p>
 
   <h2>Zgłoszenia błędów</h2>
   <p>Gdy piszesz do nas maila, dostajemy Twój adres e-mail i treść wiadomości. Używamy ich tylko do odpowiedzi i poprawienia narzędzia. Zasady przetwarzania danych z korespondencji i Twoje prawa opisuje <a href="https://www.nocodework.io/polityka-prywatnosci" target="_blank" rel="noopener noreferrer">polityka prywatności NoCodeWork</a>. <b>Nie wysyłaj prawdziwych danych osobowych</b> z dokumentów, przepisz przykład ze zmyślonymi imionami.</p>
@@ -78,7 +82,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line-2); padding-top: 16p
 
   <section class="en" lang="en">
     <h2>In English (summary)</h2>
-    <p><b>CzystyPrompt does not collect, transmit or sell any user data.</b> All processing happens locally in the browser. The extension has no server and its pages block all network connections. Text and the replacement dictionary are kept in browser memory (<code>chrome.storage.session</code>) and cleared when the browser closes; settings are stored locally (<code>chrome.storage.local</code>) only if the user chooses “Remember”. The <code>activeTab</code> and <code>scripting</code> permissions are used only after the user clicks the context menu item or presses the shortcut, to read the selected text with line breaks. No data is shared with third parties, used for advertising or creditworthiness. Contact: <a href="mailto:czystyprompt@nocodework.io">czystyprompt@nocodework.io</a>.</p>
+    <p><b>CzystyPrompt does not collect, transmit or sell any user data.</b> All processing happens locally in the browser. The extension has no server and its pages block all network connections. On the website, text, lists and the replacement dictionary live only in the memory of the open tab and are not written to browser storage. In the extension, text and the replacement dictionary are kept in in-memory browser storage (<code>chrome.storage.session</code>) and cleared when the browser closes; settings are stored locally (<code>chrome.storage.local</code>) only if the user chooses “Remember”. The output is pseudonymised, not anonymised, and is still personal data under the GDPR. The <code>activeTab</code> and <code>scripting</code> permissions are used only after the user clicks the context menu item or presses the shortcut, to read the selected text with line breaks. No data is shared with third parties, used for advertising or creditworthiness. Contact: <a href="mailto:czystyprompt@nocodework.io">czystyprompt@nocodework.io</a>.</p>
   </section>
 
   <footer>© 2026 NoCodeWork sp. z&nbsp;o.o., ul. Toruńska 71/66, 87-800 Włocławek · Sąd Rejonowy w&nbsp;Toruniu, VII Wydział Gospodarczy KRS · KRS 0001091368 · NIP 8883166920 · REGON 527971508 · kapitał zakładowy 5&nbsp;000 zł.</footer>

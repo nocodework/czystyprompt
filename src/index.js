@@ -5,4 +5,4 @@ export { CATEGORIES, detectStructured, validPesel, validNip, validRegon, validIb
 export { paradigm, CASES } from './declension.js';
 export { parseList, detectPeople } from './people.js';
 export { detectTable, columnTag } from './table.js';
-export const VERSION = '0.3.0';
+export const VERSION = '0.3.1';

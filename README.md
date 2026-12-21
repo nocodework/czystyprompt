@@ -19,7 +19,7 @@ Strona w jednym pliku HTML (bez instalacji) albo wtyczka do przeglądarki. Dzia�
 
 ## Po co
 
-Chcesz, żeby ChatGPT, Claude albo Copilot pomógł ci z notatką z rozmowy okresowej, opinią o pracowniku czy mailem do kandydata. Ale w tekście są nazwiska, PESEL-e i telefony. CzystyPrompt podmienia je na zmyślone dane, ty wysyłasz do AI wersję bez danych osobowych, a odpowiedź wklejasz z powrotem — CzystyPrompt wstawia prawdziwe nazwiska tam, gdzie AI użyło zmyślonych.
+Chcesz, żeby ChatGPT, Claude albo Copilot pomógł ci z notatką z rozmowy okresowej, opinią o pracowniku czy mailem do kandydata. Ale w tekście są nazwiska, PESEL-e i telefony. CzystyPrompt podmienia je na zmyślone dane, ty wysyłasz do AI wersję z zamienionymi nazwiskami i numerami, a odpowiedź wklejasz z powrotem — CzystyPrompt wstawia prawdziwe nazwiska tam, gdzie AI użyło zmyślonych.
 
 Czym różni się od innych anonimizatorów:
 
@@ -28,7 +28,8 @@ Czym różni się od innych anonimizatorów:
 - **Naturalne pseudonimy.** Zamiast `[OSOBA-1]` AI dostaje zmyślone imię i nazwisko tej samej płci i podobnego wzoru odmiany, więc pisze naturalnie i nie gubi kontekstu. Znaczniki `[OSOBA-1]` też są do wyboru.
 - **Tabele z Excela.** Wklejasz tabelę (np. eksport z kadr) i klikasz, które kolumny ukryć — imię, nazwisko, wiek, wynagrodzenie zamieniają się na znaczniki `[WIEK-1]`, `[WYNAGRODZENIE-2]`, a dział czy stanowisko zostają, żeby AI mogło coś z nimi zrobić. Kolumny z danymi osobowymi są zaznaczone z góry.
 - **Ręczne poprawki.** Zaznacz słowo, które automat przepuścił, i kliknij „Ukryj”. Kliknij podświetlenie, które jest zbędne (dział „Orlik” wzięty za nazwisko), i wybierz „Nie ukrywaj”.
-- **Zero sieci.** Strona ma wpisaną blokadę (Content Security Policy), która nie pozwala jej niczego wysłać ani pobrać. Otwórz kartę Sieć w narzędziach przeglądarki i sprawdź.
+- **Zero sieci.** Kod strony niczego nie wysyła, a blokada (Content Security Policy) nie pozwala na zapytania sieciowe, obrazy z zewnątrz ani formularze. Blokada nie obejmuje przejścia pod inny adres ani WebRTC, ale kod z nich nie korzysta. Otwórz kartę Sieć w narzędziach przeglądarki i sprawdź.
+- **Nic na dysku.** Na stronie tekst, lista osób i słownik są tylko w pamięci karty i znikają po jej zamknięciu albo odświeżeniu (od wersji 0.3.1).
 
 ## Jak używać
 
@@ -37,7 +38,7 @@ Czym różni się od innych anonimizatorów:
 3. Wklej tekst albo tabelę w kroku 1, popraw ręcznie, jeśli trzeba (zaznacz → „Ukryj”, kliknij podświetlenie → „Nie ukrywaj”), i kliknij **Kopiuj do AI** (albo `Ctrl/⌘ + Enter`).
 4. Odpowiedź AI wklej w kroku 2 i skopiuj wersję z prawdziwymi danymi.
 
-Słownik podmian żyje w karcie przeglądarki. Jeśli odpowiedź z AI przyjdzie później, zapisz sesję do pliku i wczytaj ją, gdy będzie potrzebna. Ten plik zawiera prawdziwe dane, więc trzymaj go u siebie.
+Słownik podmian jest tylko w pamięci karty i znika po jej zamknięciu albo odświeżeniu. Jeśli odpowiedź z AI przyjdzie później, zapisz sesję do pliku i wczytaj ją, gdy będzie potrzebna. Ten plik zawiera prawdziwe dane, więc trzymaj go u siebie.
 
 ## Wtyczka do przeglądarki
 
@@ -60,7 +61,8 @@ Sklepy z wtyczkami: w przygotowaniu. Do tego czasu możesz ją wczytać ręcznie
 |---|---|
 | Osoby z twojej listy | wszystkie formy odmiany, zdrobnienia, samo nazwisko, inicjał, nazwiska dwuczłonowe |
 | Inne imiona i nazwiska | ok. 1,6 tys. imion i 35 tys. nazwisk z rejestru PESEL (ok. 87% populacji), tytuły („pan”, „dr”), typowe końcówki (-ski, -wicz, -czyk) |
-| PESEL, NIP, REGON, numer konta, karta, dowód osobisty | wzorzec + suma kontrolna (przypadkowe liczby nie są brane za PESEL) |
+| PESEL, NIP, numer konta, karta, dowód osobisty | wzorzec + suma kontrolna (przypadkowe liczby nie są brane za PESEL) |
+| REGON | numer stojący po słowie „REGON” |
 | Wiek | „34-letni”, „35-latka”, „wiek: 52”, „Kowalski, lat 45”, „ma 29 lat” (staż w rodzaju „12 lat w firmie” zostaje) |
 | Kolumny tabeli | wklejonej z Excela / Arkuszy Google albo CSV ze średnikiem — wybierasz, które kolumny ukryć |
 | E-mail, telefon, adres, kod pocztowy, data urodzenia, linki do profili | wzorce |
@@ -69,7 +71,7 @@ Sklepy z wtyczkami: w przygotowaniu. Do tego czasu możesz ją wczytać ręcznie
 
 ## Jak dobrze działa
 
-Pomiar na syntetycznych zdaniach (`node scripts/bench.mjs 5000`), imiona i nazwiska losowane z rejestru PESEL, wszystkie przypadki:
+Pomiar na syntetycznych zdaniach (`node scripts/bench.mjs 5000`), imiona i nazwiska losowane z rejestru PESEL, wszystkie przypadki. Na prawdziwych notatkach wynik jest niższy, bo pojawiają się trudniejsze przypadki (niżej):
 
 | Miara | Wynik |
 |---|---|
@@ -81,10 +83,12 @@ Pomiar na syntetycznych zdaniach (`node scripts/bench.mjs 5000`), imiona i nazwi
 **Gdzie są luki.** Rzadkie nazwisko (spoza słownika) użyte samo, bez imienia i bez „pan/pani”, wykrywamy w ok. 37% przypadków. Z imieniem albo tytułem — w 100%. Dlatego dla swoich pracowników wklej listę: wtedy wykrycie nie zależy od słownika. Inne ograniczenia:
 
 - nie rozpoznajemy danych w obrazach i skanach,
+- nie rozpoznajemy nazwisk pisanych małą literą ani adresów wiejskich bez nazwy ulicy (np. „Dąbrówka Mała 14”),
+- ostrzeżenie o danych szczególnych kategorii opiera się na liście słów, więc brak ostrzeżenia nie znaczy, że takich danych nie ma,
 - ksywki spoza listy zdrobnień („Kowal”, „Szefowa”) i opisy pozwalające zgadnąć osobę („jedyna kobieta w dziale IT”) zostają w tekście,
 - przy formach dwuznacznych („Alfredzie” = Alfred albo Alfreda) płeć może zostać odgadnięta źle — przywrócenie jest wtedy poprawne w mianowniku, ale może się pomylić w innym przypadku.
 
-**Zawsze przeczytaj wynik przed wysłaniem.**
+**Zawsze przeczytaj wynik przed wysłaniem.** W urzędzie albo w firmie najpierw zapytaj administratora danych i inspektora ochrony danych, czy możesz używać tego narzędzia.
 
 ## RODO w jednym akapicie
 

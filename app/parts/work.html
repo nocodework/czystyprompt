@@ -9,11 +9,11 @@
         <div class="panes">
           <div class="pane">
             <div class="pane-head"><h3>Twój tekst</h3><span class="sub">z danymi osobowymi</span><span class="grow"></span><button class="btn ghost small" id="demo">Wstaw przykład</button></div>
-            <textarea class="doc" id="src" spellcheck="false" placeholder="Wklej tu notatkę, maila albo opinię o pracowniku…"></textarea>
+            <textarea class="doc" id="src" spellcheck="false" autocomplete="off" placeholder="Wklej tu notatkę, maila albo opinię o pracowniku…"></textarea>
           </div>
           <div class="pane">
-            <div class="pane-head"><h3>Do wklejenia w AI</h3><span class="sub">bez danych osobowych</span></div>
-            <div class="doc out" id="masked" tabindex="0" data-empty="Tu pojawi się tekst bez danych osobowych. Najedź na podświetlenie, żeby zobaczyć oryginał. Kliknij je, żeby nie ukrywać. Zaznacz słowo, żeby je ukryć."></div>
+            <div class="pane-head"><h3>Do wklejenia w AI</h3><span class="sub">nazwiska i numery zamienione</span></div>
+            <div class="doc out" id="masked" tabindex="0" data-empty="Tu pojawi się tekst z zamienionymi nazwiskami i numerami. Najedź na podświetlenie, żeby zobaczyć oryginał. Kliknij je, żeby nie ukrywać. Zaznacz słowo, żeby je ukryć."></div>
           </div>
         </div>
         <div class="tablebar" id="tablebar" hidden>
@@ -35,7 +35,7 @@
         <div class="panes">
           <div class="pane">
             <div class="pane-head"><h3>Odpowiedź z AI</h3><span class="sub">z pseudonimami</span></div>
-            <textarea class="doc" id="ai" spellcheck="false" placeholder="Wklej tu odpowiedź z ChatGPT, Claude albo Copilota…"></textarea>
+            <textarea class="doc" id="ai" spellcheck="false" autocomplete="off" placeholder="Wklej tu odpowiedź z ChatGPT, Claude albo Copilota…"></textarea>
           </div>
           <div class="pane">
             <div class="pane-head"><h3>Z prawdziwymi danymi</h3><span class="sub">gotowe do użycia</span></div>
@@ -60,7 +60,7 @@
           <button class="btn small" id="load">Wczytaj sesję</button>
           <input type="file" id="loadFile" accept=".json,application/json" hidden>
           <button class="btn ghost small" id="clear">Wyczyść sesję</button>
-          <span class="stats" id="dictHint">Słownik znika po zamknięciu karty. Plik sesji zawiera prawdziwe dane — trzymaj go u siebie.</span>
+          <span class="stats" id="dictHint">Słownik jest tylko w tej karcie: znika po jej zamknięciu albo odświeżeniu. Plik sesji zawiera prawdziwe dane, trzymaj go u siebie.</span>
         </div>
       </details>
     </main>
