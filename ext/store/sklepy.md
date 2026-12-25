@@ -38,7 +38,7 @@ Co ukrywa
 Dlaczego pseudonimy, a nie [OSOBA-1]
 AI pisze naturalnie o „Adamie Lewandowskim”, odmienia go i łączy w zdania. CzystyPrompt wie, która forma odpowiada której, i wstawia prawdziwe nazwisko w tym samym przypadku. Jeśli wolisz, możesz przełączyć na znaczniki.
 
-Nic nie wychodzi z komputera
+Prawdziwe dane zostają na twoim komputerze
 • Wszystko działa lokalnie, w przeglądarce. Nie ma serwera ani konta.
 • Panel ma zablokowane połączenia z siecią. Bez analityki i reklam.
 • Wtyczka nie ma stałego dostępu do stron: czyta zaznaczenie dopiero po Twoim kliknięciu.

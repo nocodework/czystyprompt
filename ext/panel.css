@@ -5,7 +5,7 @@ body.ext { font-size: 15px; }
 .ext header.top { padding: 12px 0 10px; gap: 10px; flex-wrap: nowrap; }
 .ext .mark { width: 30px; height: 30px; }
 .ext .brand h1 { font-size: 19px; }
-.ext .brand p { font-size: 12.5px; margin-top: 2px; }
+.ext .brand p { font-size: 12.5px; margin-top: 2px; text-wrap: balance; }
 
 .howto {
   margin: 12px 0 0; border: 1.5px dashed var(--line-2); border-radius: 3px; background: var(--sheet);

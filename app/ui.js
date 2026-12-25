@@ -356,7 +356,7 @@ export function startApp(env) {
 Rozmowę z Janem Kowalskim przeprowadziła Anna Zielińska. Kasia z kadr (p. Nowak-Jeziorańska) potwierdziła, że Kowalski chce przejść na pół etatu od stycznia.
 Jan dobrze ocenia współpracę z Piotrem Wilkiem, ale ma uwagi do pana Brzęczyszczykiewicza. Wilk zgłosił się na mentora dla nowych osób.
 
-Kontakt: jan.kowalski@example.com, tel. 601 234 567. PESEL 99610101230, konto PL61 1090 1014 0000 0712 1981 2874.
+Kontakt: jan.kowalski@example.com, tel. 012 345 678. PESEL 99610101230, konto PL61 1090 1014 0000 0712 1981 2874.
 Adres: ul. Długa 5/3, 00-950 Warszawa.`;
     updatePeopleCount();
     updateMasked();

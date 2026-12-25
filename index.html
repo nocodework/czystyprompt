@@ -111,7 +111,7 @@ header.top {
   border-left: 1px solid var(--line-2); padding-left: 16px; max-width: 290px;
 }
 .offline svg { flex: none; }
-.offline b { color: var(--ink); font-weight: 600; }
+.offline b { display: block; text-wrap: balance; color: var(--ink); font-weight: 600; }
 .by { font-size: 13.5px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .by:hover { color: var(--accent-ink); }
 
@@ -384,7 +384,7 @@ footer.foot p.legal { flex-basis: 100%; max-width: none; font-size: 12px; opacit
     <div class="spacer"></div>
     <div class="offline">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="11" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="15" width="3" height="5" fill="#9e30de"/></svg>
-      <span><b>Nic nie wychodzi z komputera.</b> Strona działa bez internetu.</span>
+      <span><b>Prawdziwe dane zostają na twoim komputerze.</b> Strona działa bez internetu.</span>
     </div>
     <button class="theme" id="theme" title="Jasny / ciemny" aria-label="Przełącz jasny i ciemny motyw">
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 3.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>
@@ -2795,7 +2795,7 @@ function startApp(env) {
 Rozmowę z Janem Kowalskim przeprowadziła Anna Zielińska. Kasia z kadr (p. Nowak-Jeziorańska) potwierdziła, że Kowalski chce przejść na pół etatu od stycznia.
 Jan dobrze ocenia współpracę z Piotrem Wilkiem, ale ma uwagi do pana Brzęczyszczykiewicza. Wilk zgłosił się na mentora dla nowych osób.
 
-Kontakt: jan.kowalski@example.com, tel. 601 234 567. PESEL 99610101230, konto PL61 1090 1014 0000 0712 1981 2874.
+Kontakt: jan.kowalski@example.com, tel. 012 345 678. PESEL 99610101230, konto PL61 1090 1014 0000 0712 1981 2874.
 Adres: ul. Długa 5/3, 00-950 Warszawa.`;
     updatePeopleCount();
     updateMasked();
