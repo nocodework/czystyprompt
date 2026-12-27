@@ -47,6 +47,7 @@ export class Session {
     this.entities = [];
     this.values = new Map(); // tag → Map(norm → { n, original })
     this.listEntity = new Map(); // indeks osoby z listy → encja
+    this.reserved = []; // słowa, które nie mogą zostać pseudonimem (np. nazwy firm z tekstu), małymi literami
     this.setPeople(people);
     this.setTerms(terms);
     this.setKeep(keep);
@@ -118,6 +119,7 @@ export class Session {
       for (const part of Object.values(e.fakeVariants ?? {})) for (const v of Object.values(part)) addName(v);
     }
     for (const p of this.persons) for (const k of ['first', 'first2', 'last']) addName(p[k]);
+    for (const w of this.reserved) addName(w);
     return taken;
   }
 
@@ -526,6 +528,7 @@ export class Session {
       people: this.peopleText,
       terms: this.termsText,
       keep: this.keepText,
+      reserved: this.reserved,
       entities: this.entities,
       values: [...this.values].map(([tag, m]) => [tag, [...m]]),
     };
@@ -536,6 +539,7 @@ export class Session {
     const s = new Session({ people: data.people ?? '', terms: data.terms ?? '', keep: data.keep ?? '', options: data.options ?? {} });
     s.entities = data.entities ?? [];
     s.values = new Map((data.values ?? []).map(([tag, arr]) => [tag, new Map(arr)]));
+    s.reserved = data.reserved ?? [];
     s.setPeople(s.peopleText);
     return s;
   }

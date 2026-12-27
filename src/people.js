@@ -236,6 +236,9 @@ export function parseList(text, dict = dictionary()) {
       person = { first: fh.lemma, first2, last, gender: fh.gender };
       // „Nowak-Kowalska” zapisane ze spacją → łączymy myślnikiem
       if (rest.length > 1) person.last = rest.map(lower).join('-');
+    } else if (words.length >= 2) {
+      // imienia nie ma w słowniku („Zuzia Kot”, „Steve Brown”): pierwsze słowo to imię, reszta nazwisko
+      person = { first: lower(words[0]), first2: null, last: words.slice(1).map(lower).join('-'), gender: /a$/i.test(words[0]) ? 'f' : 'm' };
     } else {
       const last = lower(words.join('-'));
       const gender = /(ska|cka|dzka|owa)$/.test(last) ? 'f' : /(ski|cki|dzki)$/.test(last) ? 'm' : 'u';
@@ -319,6 +322,13 @@ export function detectPeople(text, { dict = dictionary(), listIndex = null, useD
     mentions.push(m);
   };
 
+  // „Kamila zadzwoni” to Kamila, a „od Kamila” to Kamil: najpierw przypadek po przyimku, potem mianownik, potem kolejność listy
+  const bestHit = (hits, i) => {
+    if (hits.length < 2) return hits[0];
+    const prep = prepCasesBefore(text, toks, i);
+    return hits.find((h) => (prep ? h.cases.some((c) => prep.includes(c)) : h.cases.includes('M'))) ?? hits[0];
+  };
+
   // 1) lista „moi ludzie”
   if (listIndex) {
     for (let i = 0; i < toks.length; i++) {
@@ -346,8 +356,10 @@ export function detectPeople(text, { dict = dictionary(), listIndex = null, useD
         }
       }
       if (!chosen) {
+        // „15 maja” to data, nawet gdy na liście jest Maja
+        if (t.casing === 'lower' && /\d\.?\s$/.test(text.slice(Math.max(0, t.start - 4), t.start))) continue;
         // samo imię z listy na początku zdania, które jest zwykłym słowem — pomiń
-        const h = hits[0];
+        const h = bestHit(hits, i);
         if (h.part !== 'last' && t.sentStart && FIRST_NAME_SENTENCE_STOP.has(t.low)) continue;
         chosen = [[t, h]];
         if (h.part === 'last' && prev && prev.raw.length === 1 && prev.casing === 'upper' && text[prev.end] === '.' && !used.has(prev.start)) {

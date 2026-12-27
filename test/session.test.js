@@ -186,3 +186,42 @@ test('pseudonim małą literą: imię i nazwisko razem wracają, pojedyncze sło
   assert.equal(single.text, `Nazwisko w tekście: ${low(last)}.`);
   assert.ok(single.warnings.some((w) => w.includes(low(last))), single.warnings.join(' | '));
 });
+
+test('zajęte słowa nie zostają pseudonimem, także po zapisie sesji', () => {
+  const pierwszy = new Session({ people: 'Jan Nowak' }).anonymize('Dzwonił Jan Nowak.').text.match(/ (\p{Lu}\p{Ll}+)\.$/u)[1];
+  const s = new Session({ people: 'Jan Nowak' });
+  s.reserved = [pierwszy.toLocaleLowerCase('pl')];
+  const kopia = Session.fromJSON(JSON.parse(JSON.stringify(s.toJSON())));
+  for (const x of [s, kopia]) assert.ok(!x.anonymize('Dzwonił Jan Nowak.').text.includes(pierwszy));
+});
+
+test('e-mail z polskimi znakami znika w całości', () => {
+  assert.equal(new Session().anonymize('Pisz na ewa.zielińska@drewmax.example dzisiaj.').text, 'Pisz na [EMAIL-1] dzisiaj.');
+});
+
+test('telefon przed słowem na „zł” jest ukryty, a kwota zostaje', () => {
+  assert.equal(new Session().anonymize('Pod 601 234 567 złapiesz mnie rano.').text, 'Pod [TELEFON-1] złapiesz mnie rano.');
+  assert.equal(new Session().anonymize('Budżet to 100 000 000 zł.').text, 'Budżet to 100 000 000 zł.');
+});
+
+test('samo imię trafia do właściwej osoby z listy', () => {
+  const s = new Session({ people: 'Kamil Wierzba\nKamila Nowicka' });
+  const a = s.anonymize('Kamila zadzwoni jutro. Weź to od Kamila.');
+  const [k, m] = a.segments.filter((x) => x.cat === 'osoba').map((x) => x.entity);
+  assert.notEqual(k, m, a.text);
+  assert.equal(s.restore(a.text).text, 'Kamila zadzwoni jutro. Weź to od Kamila.');
+});
+
+test('imię spoza słownika nie skleja się z nazwiskiem', () => {
+  const s = new Session({ people: 'Zuzia Kot\nSteve Brown' });
+  const t = 'Zuzia Kot wyśle umowę, a Steve ją sprawdzi.';
+  const a = s.anonymize(t);
+  assert.ok(!/Zuzi|Kot|Steve|Brown/.test(a.text), a.text);
+  assert.equal(s.restore(a.text).text, t);
+});
+
+test('„15 maja” zostaje datą, gdy na liście jest Maja', () => {
+  const s = new Session({ people: 'Maja Bąk' });
+  assert.equal(s.anonymize('Start 15 maja, koniec 30 maja.').text, 'Start 15 maja, koniec 30 maja.');
+  assert.ok(!s.anonymize('Zadzwoni Maja.').text.includes('Maja'));
+});

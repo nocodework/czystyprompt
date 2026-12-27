@@ -101,7 +101,7 @@ const contextBefore = (text, index, re, span = 30) => re.test(text.slice(Math.ma
 const RULES = [
   {
     cat: 'email',
-    re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
+    re: /[\p{L}\d._%+-]+@[\p{L}\d.-]+\.\p{L}{2,}/gu,
   },
   {
     cat: 'profil',
@@ -148,7 +148,7 @@ const RULES = [
     ok: (m, text, i) => {
       const d = digits(m);
       // „100 000 000 zł” to kwota, nie telefon
-      if (/^\s*(zł|pln|złotych)/i.test(text.slice(i + m.length, i + m.length + 8))) return false;
+      if (/^\s*(zł|pln|złotych|złote)(?![\p{L}\d])/iu.test(text.slice(i + m.length, i + m.length + 10))) return false;
       return d.length === 9 || d.length === 11;
     },
   },
